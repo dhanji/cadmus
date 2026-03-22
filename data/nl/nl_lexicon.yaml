@@ -172,7 +172,7 @@ verbs:
 
   - word: unmount
     action: unmount
-    synonyms: [detach, disconnect, unbind, unload, disengage, undock, unplug, decouple, separate, unlink, sever, eject, release]
+    synonyms: [detach, disconnect, unbind, unload, disengage, undock, unplug, decouple, separate, unlink, sever, eject]
 
   # --- Sync / backup --------------------------------------------------------
 
@@ -282,7 +282,7 @@ verbs:
 
   - word: document
     action: document
-    synonyms: [annotate, comment, describe, illustrate, diagram, chart, graph, depict, portray, represent, model, map, summarize, abstract, synopsis, recap]
+    synonyms: [annotate, comment, describe, illustrate, diagram, chart, graph, depict, portray, represent, summarize, abstract, synopsis, recap]
 
   - word: configure
     action: configure
@@ -999,6 +999,248 @@ verbs:
     action: remove_lines
     synonyms: [delete_lines, strip_lines]
 
+  # ==========================================================================
+  # DOMAIN 4: DEVOPS OPERATIONS
+  # ==========================================================================
+
+  # --- HTTP / API -----------------------------------------------------------
+
+  - word: http_get
+    action: http_get
+    synonyms: [fetch_url, http_request, wget_url, curlget]
+
+  - word: healthcheck
+    action: health_check
+    synonyms: [ping_url, check_health, is_up, upcheck]
+
+  # --- Docker ---------------------------------------------------------------
+
+  - word: docker_ps
+    action: docker_ps
+    synonyms: [docker_list, list_containers, show_containers]
+
+  - word: docker_build
+    action: docker_build
+    synonyms: [build_image, build_container]
+
+  - word: docker_run
+    action: docker_run
+    synonyms: [run_container, start_container, docker_start]
+
+  - word: docker_logs
+    action: docker_logs
+    synonyms: [container_logs]
+
+  - word: docker_stop
+    action: docker_stop
+    synonyms: [stop_container, halt_container]
+
+  # --- Deploy / Fly.io ------------------------------------------------------
+
+  - word: fly_deploy
+    action: fly_deploy
+    synonyms: [push_live, go_live, launch_deploy, ship_app]
+
+  - word: fly_logs
+    action: fly_logs
+    synonyms: [app_logs, deployment_logs, flyctl_logs]
+
+  - word: fly_status
+    action: fly_status
+    synonyms: [app_status, deployment_status, fly_info]
+
+  # --- GitHub CLI ------------------------------------------------------------
+
+  - word: pr_create
+    action: gh_pr_create
+    synonyms: [open_pr, create_pull_request, submit_pr]
+
+  - word: pr_list
+    action: gh_pr_list
+    synonyms: [list_prs, show_prs, open_prs]
+
+  - word: issue_create
+    action: gh_issue_create
+    synonyms: [open_issue, file_issue, report_issue]
+
+  - word: issue_list
+    action: gh_issue_list
+    synonyms: [list_issues, show_issues, open_issues]
+
+  # --- Process management ---------------------------------------------------
+
+  - word: ps_grep
+    action: ps_grep
+    synonyms: [find_process, which_process, process_search]
+
+  - word: pkill_pattern
+    action: pkill_pattern
+    synonyms: [killproc, stop_proc, end_process]
+
+  - word: port_check
+    action: port_check
+    synonyms: [check_port, whats_on_port, port_listen]
+
+  # --- Database -------------------------------------------------------------
+
+  - word: sqlite_query
+    action: sqlite_query
+    synonyms: [sql_query, query_db, run_sql]
+
+  - word: sqlite_schema
+    action: sqlite_schema
+    synonyms: [db_schema, show_tables, describe_db]
+
+  # --- SSH / Remote ---------------------------------------------------------
+
+  - word: ssh_run
+    action: ssh_run
+    synonyms: [remote_exec, ssh_exec, run_remote]
+
+  - word: scp_to
+    action: scp_to
+    synonyms: [copy_remote, send_file, scp_upload]
+
+  # --- Task runners ---------------------------------------------------------
+
+  - word: just_list
+    action: just_list
+    synonyms: [list_recipes, show_recipes, available_tasks]
+
+  - word: just_run
+    action: just_run
+    synonyms: [run_recipe, run_task, just_do]
+
+  # --- Scripting ------------------------------------------------------------
+
+  - word: run_python
+    action: run_python
+    synonyms: [exec_python, python_run, python_exec]
+
+  - word: run_node
+    action: run_node
+    synonyms: [node_run, exec_node, run_js]
+
+  # --- Build extended -------------------------------------------------------
+
+  - word: autoformat
+    action: format_project
+    synonyms: [fmt_project, code_format, cargo_fmt]
+
+  - word: typecheck
+    action: check_project
+    synonyms: [check_types, cargo_check, tsc_check]
+
+  - word: install_deps
+    action: install_deps
+    synonyms: [install_dependencies, npm_install, cargo_fetch]
+
+  # --- File ops extended ----------------------------------------------------
+
+  - word: read_lines
+    action: read_lines
+    synonyms: [show_lines, view_lines, cat_lines]
+
+  - word: line_count
+    action: line_count
+    synonyms: [count_lines, wc_count, loc_count]
+
+  - word: jq_parse
+    action: jq_parse
+    synonyms: [parse_json, json_query, jq_filter]
+
+  - word: env_get
+    action: env_get
+    synonyms: [get_env, show_env, echo_env]
+
+  # --- GitHub extended -------------------------------------------------------
+
+  - word: gh_pr_view
+    action: gh_pr_view
+    synonyms: [view_pr, pr_details, pr_info]
+
+  - word: gh_pr_checks
+    action: gh_pr_checks
+    synonyms: [ci_checks, pr_ci, check_ci]
+
+  - word: gh_run_view
+    action: gh_run_view
+    synonyms: [view_run, ci_logs, run_logs]
+
+  - word: gh_run_list
+    action: gh_run_list
+    synonyms: [list_runs, ci_runs, workflow_runs]
+
+  - word: gh_run_rerun
+    action: gh_run_rerun
+    synonyms: [rerun_ci, retry_ci, rerun_failed]
+
+  - word: gh_release_create
+    action: gh_release_create
+    synonyms: [create_release, tag_release, new_release]
+
+  - word: gh_release_list
+    action: gh_release_list
+    synonyms: [list_releases, show_releases]
+
+  - word: gh_gist_create
+    action: gh_gist_create
+    synonyms: [create_gist, share_gist, post_gist]
+
+  # --- Xcode / Swift --------------------------------------------------------
+
+  - word: xcode_build
+    action: xcode_build
+    synonyms: [build_ios, ios_build, xcodebuild_app]
+
+  - word: swift_build
+    action: swift_build
+    synonyms: [swiftbuild, spm_build, swift_compile]
+
+  - word: xcode_list_sims
+    action: xcode_list_sims
+    synonyms: [list_simulators, ios_sims, simctl_list]
+
+  # --- Ollama / LLM ---------------------------------------------------------
+
+  - word: ollama_list
+    action: ollama_list
+    synonyms: [list_models, local_models, ollama_models]
+
+  - word: ollama_pull
+    action: ollama_pull
+    synonyms: [pull_model, download_model, get_model]
+
+  - word: ollama_run
+    action: ollama_run
+    synonyms: [run_model, infer, llm_run]
+
+  # --- Code editing extended -------------------------------------------------
+
+  - word: rename_symbol
+    action: rename_symbol
+    synonyms: [refactor_rename, codemod, rename_var]
+
+  - word: add_comment
+    action: add_comment
+    synonyms: [annotate_code, document_code, add_doc]
+
+  - word: find_todos
+    action: find_todos
+    synonyms: [list_todos, show_fixmes, find_fixme]
+
+  - word: blame_lines
+    action: blame_lines
+    synonyms: [git_blame, line_blame, who_changed]
+
+  - word: show_changes
+    action: show_changes
+    synonyms: [whats_changed, pending_changes, local_changes]
+
+  - word: build_and_restart
+    action: build_and_restart
+    synonyms: [hot_reload, rebuild_restart, reload_server]
+
 # ---------------------------------------------------------------------------
 # Nouns: object words → concept labels
 # ---------------------------------------------------------------------------
@@ -1056,10 +1298,181 @@ nouns:
     synonyms: ["big files", "huge files"]
   - word: errors
     concept: error_text
-    synonyms: [error, bugs, bug, issues, issue, warnings, warning]
+    synonyms: [error, bugs, bug, warnings, warning]
   - word: text
     concept: text_content
     synonyms: [content, string, strings, pattern, patterns]
+
+  # DevOps domain objects
+  - word: containers
+    concept: docker_container
+    synonyms: [container]
+  - word: prs
+    concept: pull_request
+    synonyms: [pr]
+  - word: issues
+    concept: gh_issue
+    synonyms: [issue, tickets, ticket]
+  - word: runs
+    concept: ci_run
+    synonyms: [run_ci]
+  - word: releases
+    concept: gh_release
+    synonyms: [release]
+  - word: models
+    concept: ollama_model
+    synonyms: [model]
+  - word: processes
+    concept: os_process
+    synonyms: []
+  - word: todos
+    concept: code_todo
+    synonyms: [todo, fixmes, fixme]
+  - word: recipes
+    concept: just_recipe
+    synonyms: [recipe, tasks, task]
+  - word: simulators
+    concept: ios_simulator
+    synonyms: [simulator, sims, sim]
+  - word: dependencies
+    concept: dependency
+    synonyms: [deps, dep, packages]
+  - word: database
+    concept: database
+    synonyms: [db, databases]
+  - word: schema
+    concept: db_schema
+    synonyms: [schemas]
+  - word: project
+    concept: project
+    synonyms: [codebase, repo]
+
+
+# ---------------------------------------------------------------------------
+# Concept ops: verb_action × noun_concept → op_name
+# ---------------------------------------------------------------------------
+# When the Earley parser extracts (action, concept), this table resolves
+# the pair to a specific op or plan. Checked BEFORE filesystem action recipes.
+# ---------------------------------------------------------------------------
+concept_ops:
+  # Docker
+  - action: enumerate
+    concept: docker_container
+    op: docker_ps
+  - action: terminate
+    concept: docker_container
+    op: docker_stop
+  - action: execute
+    concept: docker_container
+    op: docker_run
+  - action: read
+    concept: docker_container
+    op: docker_logs
+
+  # GitHub - PRs
+  - action: enumerate
+    concept: pull_request
+    op: gh_pr_list
+  - action: create
+    concept: pull_request
+    op: gh_pr_create
+  - action: read
+    concept: pull_request
+    op: gh_pr_view
+
+  # GitHub - Issues
+  - action: enumerate
+    concept: gh_issue
+    op: gh_issue_list
+  - action: create
+    concept: gh_issue
+    op: gh_issue_create
+
+  # GitHub - CI/Runs
+  - action: enumerate
+    concept: ci_run
+    op: gh_run_list
+  - action: read
+    concept: ci_run
+    op: gh_run_view
+  - action: execute
+    concept: ci_run
+    op: gh_run_rerun
+
+  # GitHub - Releases
+  - action: enumerate
+    concept: gh_release
+    op: gh_release_list
+  - action: create
+    concept: gh_release
+    op: gh_release_create
+
+  # Ollama
+  - action: enumerate
+    concept: ollama_model
+    op: ollama_list
+  - action: execute
+    concept: ollama_model
+    op: ollama_run
+  - action: download
+    concept: ollama_model
+    op: ollama_pull
+
+  # Processes
+  - action: enumerate
+    concept: os_process
+    op: ps_grep
+  - action: select
+    concept: os_process
+    op: ps_grep
+  - action: terminate
+    concept: os_process
+    op: pkill_pattern
+
+  # Database
+  - action: query
+    concept: database
+    op: sqlite_query
+  - action: read
+    concept: db_schema
+    op: sqlite_schema
+
+  # Todos
+  - action: select
+    concept: code_todo
+    op: find_todos
+  - action: enumerate
+    concept: code_todo
+    op: find_todos
+
+  # Just recipes
+  - action: enumerate
+    concept: just_recipe
+    op: just_list
+  - action: execute
+    concept: just_recipe
+    op: just_run
+
+  # Xcode
+  - action: enumerate
+    concept: ios_simulator
+    op: xcode_list_sims
+
+  # Dependencies
+  - action: install
+    concept: dependency
+    op: install_deps
+
+  # Project-level
+  - action: build
+    concept: project
+    op: build_project
+  - action: test
+    concept: project
+    op: test_project
+  - action: lint
+    concept: project
+    op: lint_project
 
 # ---------------------------------------------------------------------------
 # Prepositions: location/relation markers
@@ -2027,6 +2440,20 @@ phrase_groups:
     canonical: dispersion_comparison
   - skeleton: [mean, absolute, deviation]
     canonical: dispersion_comparison
+
+  # --- Domain noun phrases (multi-word → canonical noun) ------------------
+  # Only needed when one word in the phrase would confuse the grammar
+  # (e.g., "pull" is a verb, so "pull requests" needs joining).
+  # Don't add phrases where both words are fine as separate tokens —
+  # that breaks plan-name matching.
+  - skeleton: [pull, requests]
+    canonical: prs
+  - skeleton: [pull, request]
+    canonical: prs
+  - skeleton: [merge, requests]
+    canonical: prs
+  - skeleton: [merge, request]
+    canonical: prs
 
 fillers:
   - up
